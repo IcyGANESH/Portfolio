@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cinzel:wght@600;700&family=Lora:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f1219;
+  color: #fdfcf1;
+  font-family: 'Lora', serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1f3a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f4a339;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e67e1c;
+}
+
+/* Magic text effect */
+.magic-text {
+  background: linear-gradient(135deg, #fdfcf1 0%, #f4a339 50%, #fdfcf1 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Glowing text */
+.glow-text {
+  text-shadow: 0 0 10px rgba(244, 163, 57, 0.5),
+               0 0 20px rgba(244, 163, 57, 0.3);
+  filter: drop-shadow(0 0 8px rgba(244, 163, 57, 0.3));
+}
+
+/* Smooth transitions */
+.transition-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-glow:hover {
+  box-shadow: 0 0 30px rgba(244, 163, 57, 0.6);
+}
+
+/* Ink reveal effect */
+.ink-reveal {
+  animation: ink-reveal 1.5s ease-out forwards;
+}
+
+/* Particle system base */
+.particle {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* Cursor styles */
+.magic-cursor {
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Section padding and spacing */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Text gradient animation */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes ink-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Button magical hover effect */
+.button-magical {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button-magical::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(244, 163, 57, 0.2), rgba(16, 185, 129, 0.2));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.button-magical:hover::before {
+  opacity: 1;
+}
+
+.button-magical:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(244, 163, 57, 0.3);
+}
+
+/* Card levitation effect */
+.card-levitate {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-levitate:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(244, 163, 57, 0.3);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(29, 31, 58, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 163, 57, 0.1);
+}
+
+/* Parchment texture */
+.parchment-bg {
+  background: linear-gradient(135deg, #0f1219 0%, #1a1f3a 50%, #0f1219 100%);
+  position: relative;
+}
+
+.parchment-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(244, 163, 57, 0.03) 2px,
+      rgba(244, 163, 57, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(244, 163, 57, 0.02) 2px,
+      rgba(244, 163, 57, 0.02) 4px
+    );
+  pointer-events: none;
+}
+
+/* Placeholder for wand light effect */
+.wand-light {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  border-radius: 50%;
+  transition: opacity 0.3s;
+}
